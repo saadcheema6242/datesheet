@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FBISE 10th Class Date Sheet 2026</title>
+
+<style>
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    margin:0;
+    background:#f2f7f3;
+}
+
+.header{
+    background:#0b6b3a;
+    color:white;
+    padding:20px;
+    display:flex;
+    align-items:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.header img{
+    height:70px;
+    background:white;
+    padding:5px;
+    border-radius:8px;
+}
+
+.header h1{
+    margin:0;
+}
+
+.container{
+    max-width:900px;
+    margin:30px auto;
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+
+.controls{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    margin-bottom:20px;
+    gap:10px;
+}
+
+input{
+    padding:10px;
+    border-radius:6px;
+    border:1px solid #ccc;
+    width:220px;
+}
+
+button{
+    padding:10px 15px;
+    border:none;
+    border-radius:6px;
+    background:#0b6b3a;
+    color:white;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#09552e;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th, td{
+    padding:12px;
+    border-bottom:1px solid #ddd;
+    text-align:left;
+}
+
+th{
+    background:#e8f4ec;
+}
+
+.next{
+    background:#fff3cd !important;
+    font-weight:bold;
+}
+
+.dark{
+    background:#1f1f1f;
+    color:#eee;
+}
+
+.dark .container{
+    background:#2b2b2b;
+}
+
+.dark th{
+    background:#3a3a3a;
+}
+
+.dark input{
+    background:#444;
+    color:white;
+    border:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <!-- Replace fbise-logo.png with your uploaded logo file -->
+    <img src="fbise-logo.jpg" alt="FBISE Logo">
+    <div>
+        <h1>FBISE SSC 1st Annual 2026</h1>
+        <p>10th Class Official Date Sheet</p>
+    </div>
+</div>
+
+<div class="container">
+
+<div class="controls">
+    <input type="text" id="search" placeholder="Search subject...">
+    <button onclick="toggleDark()">Toggle Dark Mode</button>
+</div>
+
+<table id="examTable">
+<thead>
+<tr>
+<th>Date</th>
+<th>Subject</th>
+<th>Days Left</th>
+</tr>
+</thead>
+<tbody></tbody>
+</table>
+
+</div>
+
+<script>
+
+const exams = [
+    {date:"2026-03-31", subject:"Physics"},
+    {date:"2026-04-03", subject:"Islamiyat"},
+    {date:"2026-04-06", subject:"English"},
+    {date:"2026-04-09", subject:"Urdu"},
+    {date:"2026-04-11", subject:"Pakistan Studies"},
+    {date:"2026-04-15", subject:"Biology / Computer"},
+    {date:"2026-04-18", subject:"Biology / Computer PBA"},
+    {date:"2026-04-21", subject:"Chemistry"},
+    {date:"2026-04-23", subject:"Chemistry PBA"},
+    {date:"2026-04-27", subject:"Mathematics"},
+    {date:"2026-04-30", subject:"Physics PBA"}
+];
+
+const tbody = document.querySelector("#examTable tbody");
+const today = new Date();
+
+function renderTable(list){
+    tbody.innerHTML="";
+
+    let nextMarked = false;
+
+    list.forEach(exam=>{
+        const examDate = new Date(exam.date);
+        const diffDays = Math.ceil((examDate - today)/(1000*60*60*24));
+
+        const tr = document.createElement("tr");
+
+        if(!nextMarked && diffDays >= 0){
+            tr.classList.add("next");
+            nextMarked = true;
+        }
+
+        tr.innerHTML = `
+            <td>${formatDate(examDate)}</td>
+            <td>${exam.subject}</td>
+            <td>${diffDays >= 0 ? diffDays + " days" : "Completed"}</td>
+        `;
+
+        tbody.appendChild(tr);
+    });
+}
+
+function formatDate(date){
+    return date.toLocaleDateString("en-GB",{
+        day:"2-digit",
+        month:"long",
+        year:"numeric"
+    });
+}
+
+renderTable(exams);
+
+// Search
+
+document.getElementById("search").addEventListener("input",function(){
+    const value = this.value.toLowerCase();
+    const filtered = exams.filter(e=>e.subject.toLowerCase().includes(value));
+    renderTable(filtered);
+});
+
+// Dark mode
+
+function toggleDark(){
+    document.body.classList.toggle("dark");
+}
+
+</script>
+
+</body>
+</html>
